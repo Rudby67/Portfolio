@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rudby – Short-form Video Editor</title>
+ <link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#0d0809;--card:#181012;--tx:#f7f2f2;--mu:#b09a9e;--ac:#e8112d;--ac2:#ffc72c;--bd:#2e1b1f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fbf6f6;--card:#fff;--tx:#1a1012;--mu:#6e5b5f;--bd:#eadcde;color-scheme:light}}
+:root[data-theme="light"]{--bg:#fbf6f6;--card:#fff;--tx:#1a1012;--mu:#6e5b5f;--bd:#eadcde;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--ac)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mu)}
+nav ul a:hover{color:var(--tx)}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,var(--ac),#b3001b);color:#fff;font-weight:600;font-size:14px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.hero{padding:90px 0 40px;text-align:center}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;padding:6px 14px;border-radius:999px;border:1px solid var(--bd);color:var(--mu)}
+.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ee59d;margin-right:8px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.08;margin:18px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);max-width:560px;margin:0 auto 26px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.reel{margin:44px auto 0;aspect-ratio:16/9;max-width:860px;border-radius:18px;border:1px solid var(--bd);background:radial-gradient(circle at 30% 30%,#e8112d55,transparent 55%),radial-gradient(circle at 75% 70%,#ffc72c33,transparent 55%),var(--card);display:grid;place-items:center;position:relative;overflow:hidden}
+.play{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 40px #0006}
+.play:after{content:"";border-left:22px solid #14141f;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.reel small{position:absolute;bottom:14px;left:18px;color:var(--mu);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:40px 0}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;text-align:center}
+.stat b{display:block;font-size:28px}.stat span{color:var(--mu);font-size:13px}
+section{padding:96px 0}
+h2{font-size:clamp(30px,4.5vw,46px);margin:0 0 10px;letter-spacing:-.02em;line-height:1.1}
+h2 em{font-style:normal;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{display:block;color:var(--ac);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.lead{color:var(--mu);margin:0 0 44px;font-size:17px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{padding:8px 16px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--mu);cursor:pointer;font-size:13px;font-family:inherit}
+.filters button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.work{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;transition:transform .2s}
+.work:hover{transform:translateY(-4px)}
+.work.hide{display:none}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative}
+.vid{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+.thumb .play{width:48px;height:48px;opacity:.92}
+.thumb .play:after{border-left-width:14px;border-top-width:8px;border-bottom-width:8px;margin-left:4px}
+.info{padding:14px 16px}.info b{display:block}.info span{color:var(--mu);font-size:13px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.plan{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:26px;position:relative}
+.plan.pop{border-color:var(--ac)}
+.plan.pop:before{content:"MÁS POPULAR";position:absolute;top:-11px;left:22px;background:var(--ac);color:#fff;font-size:11px;padding:3px 10px;border-radius:999px}
+.plan h3{margin:0 0 6px}.plan .p{font-size:34px;font-weight:800;margin:6px 0 12px}.plan .p small{font-size:14px;color:var(--mu);font-weight:400}
+.plan ul{padding:0;margin:0 0 20px;list-style:none;color:var(--mu);font-size:14px}.plan li{padding:4px 0}.plan li:before{content:"✓ ";color:var(--ac2)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.contact a{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;display:block;transition:border-color .2s}
+.contact a:hover{border-color:var(--ac)}.contact b{display:block}.contact span{color:var(--mu);font-size:13px}
+.note{color:var(--mu);font-size:12px;max-width:640px;margin:-18px auto 0}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc>div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:28px;transition:transform .2s,border-color .2s}
+.svc>div:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))}
+.svc>div.hl{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd));background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 10%,var(--card)),var(--card))}
+.ic{width:48px;height:48px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent);display:grid;place-items:center;color:var(--ac);margin-bottom:16px}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc b{display:block;margin-bottom:6px;font-size:18px;color:var(--tx)}
+.svc span{display:block;color:var(--mu);font-size:14px;line-height:1.6}
+.svc em{font-style:normal;color:var(--tx);font-weight:600}
+.about{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:center}
+.frame{position:relative;width:280px;max-width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd));background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--ac) 25%,transparent),transparent 60%),var(--card);display:grid;place-items:center}
+.frame>svg{width:42%;fill:none;stroke:var(--mu);stroke-width:1.2;opacity:.5}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about p{color:var(--mu);margin:0 0 14px;font-size:17px}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.pr div{border-left:3px solid var(--ac);padding:4px 0 4px 18px}
+.pr b{display:block;color:var(--ac2);margin-bottom:4px}.pr span{color:var(--mu);font-size:14px}.about p strong{color:var(--tx)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips span{border:1px solid var(--bd);border-radius:999px;padding:6px 14px;font-size:13px;background:var(--card)}
+.tg{display:inline-block;margin-top:14px;font-style:normal;font-size:12px;font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 14%,transparent);border-radius:999px;padding:4px 12px}
+.tg.hot{background:var(--ac);color:#fff}
+.d{color:var(--mu);font-size:13px;margin:6px 0 0}
+iframe.vid{border:0}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.photo{margin-left:0}.pb.tr{right:-24px}.pb.bl{left:-12px}section{padding:64px 0}.svc,.pr{grid-template-columns:1fr}.about{grid-template-columns:1fr;text-align:center;justify-items:center}.chips{justify-content:center}}
+.loc{display:inline-flex;align-items:center;gap:8px;color:var(--mu);font-size:14px;margin:0 0 24px}
+.loc svg{width:16px;height:16px;stroke:var(--ac);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scroll{display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;margin:36px auto 0;color:var(--mu);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.scroll i{display:block;width:2px;height:48px;background:var(--bd);position:relative;overflow:hidden;border-radius:2px}
+.scroll i:after{content:"";position:absolute;left:0;top:-50%;width:2px;height:50%;background:var(--ac);animation:sc 1.6s ease-in-out infinite}
+@keyframes sc{0%{top:-50%}100%{top:100%}}
+@media(prefers-reduced-motion:reduce){.scroll i:after{animation:none;top:25%}}
+.top{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--ac),#b3001b);display:grid;place-items:center;box-shadow:0 8px 24px #0006;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:20}
+.top.on{opacity:1;transform:none;pointer-events:auto}
+.top svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cur-dot,.cur-ring,.cur-glow{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ac);z-index:9999}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ac) 70%,transparent);z-index:9999;transition:opacity .2s,width .2s,height .2s,margin .2s,background .2s}
+.cur-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.cur-glow{width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 14%,transparent),transparent 65%);z-index:-1}
+html.cursor-on,html.cursor-on *{cursor:none}
+html.cursor-on video,html.cursor-on iframe{cursor:auto}
+.photo{position:relative;margin-left:24px}
+.pb{position:absolute;background:var(--card);border:1px solid color-mix(in srgb,var(--ac) 40%,var(--bd));border-radius:14px;padding:10px 16px;text-align:left;box-shadow:0 10px 30px #0006;line-height:1.2}
+.pb b{display:block;font-size:22px;color:var(--ac2)}
+.pb span{display:block;font-size:12px;color:var(--mu);max-width:90px}
+.pb.tr{top:14px;right:-44px}
+.pb.bl{bottom:14px;left:-32px}
+.mini{position:relative;aspect-ratio:16/9;display:block;background:repeating-conic-gradient(#1b1315 0 25%,#120c0e 0 50%) 50%/24px 24px}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tools{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.tl{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.78);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px}
+.tl svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+@media(max-width:480px){.grid.wide{grid-template-columns:1fr}}
+html body .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+html body .rv.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--bd);padding:26px 0;text-align:center;color:var(--mu);font-size:13px}
+@media(max-width:640px){nav ul{display:none}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#inicio">Rugby<span>GFX</span>.</a>
+<ul><li><a href="#sobre">Sobre mí</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#precios">Precios</a></li></ul>
+<a class="btn" href="#contacto">Contactar</a>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="wrap">
+<span class="tag"><i></i>COMISIONES ABIERTAS</span>
+<h1>Shorts de gaming que <em>retienen</em></h1>
+<p class="sub">Guion, narración, subtítulos y edición en un solo servicio. Especializado en Roblox y contenido gaming.</p>
+<div class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Argentina</div>
+<div class="cta"><a class="btn" href="#trabajos">Ver mis trabajos</a><a class="btn ghost" href="#precios">Ver precios</a></div>
+<a class="scroll" href="#reel" aria-label="Bajar"><span>Scroll</span><i></i></a>
+<div class="reel" id="reel"><div class="play"></div><small>Demo Reel 2026 · reemplazá con tu video</small></div>
+<div class="stats">
+<div class="stat"><b>1.5M</b><span>Vistas en un solo Short (TikTok)</span></div>
+<div class="stat"><b>2K → 12K</b><span>Suscriptores durante mi colaboración*</span></div>
+<div class="stat"><b>8 h</b><span>Entrega promedio</span></div>
+</div>
+<p class="note">*Canal donde participé como editor y productor de Shorts. El crecimiento no es solo mérito de la edición.</p>
+</div></header>
+
+<section id="sobre"><div class="wrap">
+<div class="about">
+<div class="photo"><div class="frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><img src="perfil.jpg" alt="Rudby" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='favicon.png'}else{this.style.display='none'}"></div><div class="pb tr"><b>+80</b><span>Proyectos entregados</span></div><div class="pb bl"><b>+3</b><span>Años de experiencia</span></div></div>
+<div>
+<span class="kicker">/ Sobre mí</span>
+<h2>Un Short no se edita: <em>se diseña</em>.</h2>
+<p>Soy <strong>Rudby</strong>, editor de Shorts de gaming desde Argentina. Antes de abrir el editor ya pensé el <strong>hook, el guion y la narración</strong>, porque en un Short todo se decide en los primeros segundos.</p>
+<p>Cada texto en pantalla, cada corte y cada sonido está puesto con un objetivo: que el espectador no deslice. Busco creadores de gaming con quienes trabajar de forma constante.</p>
+<div class="chips"><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Blender</span></div>
+</div>
+</div>
+<div class="pr">
+<div><b>01 · El hook</b><span>Los primeros segundos deciden si se queda o desliza.</span></div>
+<div><b>02 · El ritmo</b><span>Cortes y efectos que no dejan caer la atención.</span></div>
+<div><b>03 · La historia</b><span>Un guion simple que da motivo para ver hasta el final.</span></div>
+</div>
+</div></section>
+
+<section id="servicios"><div class="wrap">
+<span class="kicker">/ Servicios</span><h2>Qué hago</h2><p class="lead">Más de 100 Shorts producidos de principio a fin.</p>
+<div class="svc">
+<div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><b>Reels & Shorts</b><span>Contenido vertical para <em>TikTok, Instagram y YouTube Shorts</em>: subtítulos animados, efectos y transiciones que mantienen la atención.</span><i class="tg">Packs de 8, 15 y 30 Shorts</i></div>
+<div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="m10 8 5 3-5 3z"/></svg></div><b>Edición para YouTube</b><span>Videos largos, vlogs, gameplays y tutoriales con <em>cortes de ritmo, gráficas y subtítulos</em> listos para subir.</span><i class="tg">Por video o semanal</i></div>
+<div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div><b>Ads & Publicidad</b><span><em>Spots de 15, 30 y 60 segundos</em> para Meta Ads, Google Ads y campañas pagas, optimizados para conversión.</span><i class="tg">Entrega rápida</i></div>
+<div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><b>Miniaturas</b><span>Portadas de YouTube pensadas para un <em>alto CTR</em>: texto impactante, composición atractiva y colores que llaman la atención.</span><i class="tg">Packs de miniaturas</i></div>
+<div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></div><b>Edición de podcast</b><span><em>Limpieza de audio, recorte de silencios</em> y clips destacados para redes, con portada de episodio incluida.</span><i class="tg">Por episodio o mensual</i></div>
+<div class="hl"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><b>Pack mensual completo</b><span>Servicio todo en uno: <em>YouTube + Shorts + miniaturas + estrategia de contenido</em>. Ideal para creadores y marcas en crecimiento.</span><i class="tg hot">Más elegido</i></div>
+</div>
+</div></section>
+
+<section id="trabajos"><div class="wrap">
+<span class="kicker">/ Trabajos</span><h2>Trabajos</h2><p class="lead">Explorá el catálogo por categoría.</p>
+<div class="filters" id="f">
+<button class="on" data-c="short">Shorts / Reels</button><button data-c="yt">YouTube</button><button data-c="comm">Comercial</button><button data-c="motion">Motion</button><button data-c="thumb">Miniaturas</button>
+</div>
+<div class="grid" id="g"></div>
+</div></section>
+
+<section id="precios"><div class="wrap">
+<span class="kicker">/ Precios</span><h2>Precios</h2><p class="lead">Cada proyecto se confirma antes de empezar.</p>
+<div class="price">
+<div class="plan"><h3>Short editado</h3><div class="p"><small>desde </small>$15<small> USD</small></div><ul><li>Edición y subtítulos</li><li>Hasta 60 segundos</li><li>2 revisiones</li></ul><a class="btn ghost" href="#contacto">Consultar</a></div>
+<div class="plan pop"><h3>Short completo</h3><div class="p"><small>desde </small>$25<small> USD</small></div><ul><li>Guion y narración</li><li>Animaciones y hook visual</li><li>2 revisiones</li></ul><a class="btn" href="#contacto">Consultar</a></div>
+<div class="plan"><h3>Pack mensual</h3><div class="p"><small>desde </small>$150<small> USD</small></div><ul><li>8 Shorts completos</li><li>Entrega semanal</li><li>Prioridad en revisiones</li></ul><a class="btn ghost" href="#contacto">Consultar</a></div>
+</div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+<span class="kicker">/ Contacto</span><h2>Hablemos</h2><p class="lead">Contame de tu canal y qué necesitás. Respondo el mismo día.</p>
+<div class="contact">
+<a href="https://discord.com/users/TU_ID" target="_blank" rel="noopener"><b>Discord</b><span>@tuusuario</span></a>
+<a href="mailto:tu@email.com?subject=Quiero%20editar%20mis%20Shorts&body=Hola%20Rudby%2C%20vi%20tu%20portfolio.%20Mi%20canal%20es%3A%20%0AMe%20interesa%3A%20" ><b>Escribime por correo</b><span>Se abre con el mensaje ya armado</span></a>
+</div>
+</div></section>
+
+<footer>© 2026 Rudby · Short-form Video Editor | Gaming Content</footer>
+
+<button class="top" id="top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+
+<script>
+var works=[
+["Short 01","short","Premiere Pro","1111.mp4","Guion, narración, subtítulos animados y hook visual."],
+["Short 02","short","Premiere Pro","22222.mp4","Guion, narración, subtítulos animados y hook visual."],
+["Short 03","short","Premiere Pro","3333.mp4","Animaciones en After Effects, subtítulos dinámicos y efectos de sonido."],
+["Short 04","short","Premiere Pro","44444.mp4","Guion, narración, subtítulos animados y hook visual."],
+["Short 05","short","Premiere Pro","555.mp4","Guion, narración, subtítulos animados y hook visual."],
+["Short 06","short","Premiere Pro","666.mp4","Guion, narración, subtítulos animados y hook visual."],
+["Short 07","short","Premiere Pro","777.mp4","Guion, narración, subtítulos animados y hook visual."],
+["Short 08","short","Premiere Pro","888.mp4","Guion, narración, subtítulos animados y hook visual."],
+["Short 09","short","Premiere Pro","999.mp4","Guion, narración, subtítulos animados y hook visual."],
+["Short 10","short","Premiere Pro","000.mp4","Guion, narración, subtítulos animados y hook visual."],
+["Unboxing","yt","Premiere Pro","unboxing.mp4","Edición para YouTube con ritmo, subtítulos y efectos de sonido."],
+["Spot comercial","comm","After Effects","spot.mp4","Spot con animaciones y motion graphics."],
+["Motion graphics","motion","After Effects","om%29.mp4","Animación de texto y gráficos en After Effects."],
+["Miniatura Roblox · Pesca","thumb","Miniatura para YouTube","img:miniatura1","Inspirada en las portadas de juegos de Roblox en tendencia. Render en Blender; luz y contraste en Photoshop.","blender,photoshop"],
+["Miniatura Unboxing · Steal a Brainrot","thumb","Miniatura para YouTube","img:miniatura2","Miniatura de unboxing: render en Blender y ajuste de luz y contraste en Photoshop.","blender,photoshop"]];
+var TOOLS={
+ blender:{n:"Blender",i:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>'},
+ photoshop:{n:"Photoshop",i:'<path d="M18 3l3 3-9.5 9.5-3-3z"/><path d="M8.5 12.5C6 13 5 14.5 5 17c0 1.8-1 3-2 4 4 .5 7.5-1.5 8.5-5.5"/>'}
+};
+var hues=[[260,330],[200,260],[320,20],[160,220],[20,340],[280,200],[340,40],[180,300]];
+var g=document.getElementById("g");
+works.forEach(function(w,i){
+ var d=document.createElement("div");d.className="work";d.dataset.c=w[1];
+ var h=hues[i%hues.length];
+ var m=w[3],media;
+ if(m&&m.indexOf("yt:")===0){media='<iframe class="vid" src="https://www.youtube.com/embed/'+m.slice(3)+'" loading="lazy" allowfullscreen></iframe>';}
+ else if(m&&m.indexOf("img:")===0){
+  var tl=(w[5]||"").split(",").filter(function(k){return TOOLS[k];}).map(function(k){return '<span class="tl"><svg viewBox="0 0 24 24" aria-hidden="true">'+TOOLS[k].i+'</svg>'+TOOLS[k].n+'</span>';}).join("");
+  media='<div class="mini"><img alt="'+w[0]+'" data-b="'+m.slice(4)+'" src="'+m.slice(4)+'.jpg"><div class="tools">'+tl+'</div></div>';
+ }
+ else if(m){media='<video class="vid" src="'+m+'#t=0.1" controls playsinline preload="metadata"></video>';}
+ else{media='<div class="thumb" style="background:linear-gradient(135deg,hsl('+h[0]+' 70% 45%),hsl('+h[1]+' 70% 40%))"><div class="play"></div></div>';}
+ d.innerHTML=media+'<div class="info"><b>'+w[0]+'</b><span>'+w[2]+'</span>'+(w[4]?'<p class="d">'+w[4]+'</p>':'')+'</div>';
+ var im=d.querySelector(".mini img");
+ if(im){var ex=[".png",".webp"],k=0;im.addEventListener("error",function(){if(k<ex.length){im.src=im.dataset.b+ex[k++];}else{im.style.display="none";}});}
+ var v=d.querySelector("video");
+ if(v){
+  v.addEventListener("loadedmetadata",function(){if(v.videoWidth)v.style.aspectRatio=v.videoWidth+"/"+v.videoHeight;});
+  v.addEventListener("error",function(){v.outerHTML='<div class="thumb" style="aspect-ratio:9/16;background:#000;color:#9a9ab0;font-size:13px;padding:16px;text-align:center">No se pudo cargar '+w[3]+'</div>';});
+ }
+ g.appendChild(d);
+});
+document.getElementById("f").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ this.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+ g.querySelectorAll(".work").forEach(function(w){w.classList.toggle("hide",b.dataset.c!=="all"&&w.dataset.c!==b.dataset.c)});
+ g.classList.toggle("wide",b.dataset.c==="thumb");
+ document.querySelectorAll("video").forEach(function(v){v.pause();});
+});
+document.addEventListener("play",function(e){
+ document.querySelectorAll("video").forEach(function(v){if(v!==e.target)v.pause();});
+},true);
+if("IntersectionObserver" in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)en.target.pause();});},{threshold:0});
+ document.querySelectorAll("video").forEach(function(v){io.observe(v);});
+}
+document.querySelector("#f button.on").click();
+(function(){
+ if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ var sel=".stats .stat,section .kicker,section h2,section .lead,.filters,.about,.pr>div,.svc>div,.price .plan,.contact a,.work";
+ var obs=new IntersectionObserver(function(es){es.forEach(function(en){
+  if(!en.isIntersecting)return;
+  var el=en.target;obs.unobserve(el);el.classList.add("in");
+  setTimeout(function(){el.classList.remove("rv","in");},1500);
+ });},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+ [].slice.call(document.querySelectorAll(sel)).forEach(function(el){
+  var i=[].indexOf.call(el.parentNode.children,el);
+  el.style.setProperty("--d",((i%4)*0.09)+"s");
+  el.classList.add("rv");obs.observe(el);
+ });
+})();
+(function(){
+ var top=document.getElementById("top");
+ window.addEventListener("scroll",function(){top.classList.toggle("on",window.scrollY>500);},{passive:true});
+ top.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+ if(!window.matchMedia("(pointer:fine)").matches)return;
+ var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+ var dot=document.createElement("div"),ring=document.createElement("div"),glow=document.createElement("div");
+ dot.className="cur-dot";ring.className="cur-ring";glow.className="cur-glow";
+ document.body.appendChild(glow);document.body.appendChild(ring);document.body.appendChild(dot);
+ document.documentElement.classList.add("cursor-on");
+ var mx=-200,my=-200,rx=mx,ry=my,gx=mx,gy=my;
+ document.addEventListener("mousemove",function(e){
+  mx=e.clientX;my=e.clientY;
+  var t=e.target,media=t.closest&&t.closest("video,iframe");
+  var o=media?0:1;dot.style.opacity=o;ring.style.opacity=o;glow.style.opacity=1;
+  ring.classList.toggle("big",!!(t.closest&&t.closest("a,button,.work")));
+ });
+ document.addEventListener("mouseleave",function(){dot.style.opacity=0;ring.style.opacity=0;glow.style.opacity=0;});
+ (function loop(){
+  var k=reduce?1:.18,gk=reduce?1:.08;
+  rx+=(mx-rx)*k;ry+=(my-ry)*k;gx+=(mx-gx)*gk;gy+=(my-gy)*gk;
+  dot.style.transform="translate("+mx+"px,"+my+"px)";
+  ring.style.transform="translate("+rx+"px,"+ry+"px)";
+  glow.style.transform="translate("+gx+"px,"+gy+"px)";
+  requestAnimationFrame(loop);
+ })();
+})();
+</script>
+</body>
+</html>
